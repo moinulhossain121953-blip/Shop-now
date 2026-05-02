@@ -1,0 +1,643 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Iraadey Wear | Premium Panjabi Collection</title>
+    <style>
+        /* Reset basic styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Body & font */
+        body {
+            font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+            background-color: #faf6f0;
+            color: #333;
+            line-height: 1.6;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        /* Container */
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        /* Header */
+        header {
+            background-color: #fff;
+            border-bottom: 1px solid #e1d8c8;
+            padding: 20px 0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .logo {
+            font-family: "Georgia", serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #b68d40;
+            letter-spacing: 3px;
+            cursor: default;
+        }
+
+        nav ul {
+            list-style-type: none;
+            display: flex;
+            gap: 30px;
+        }
+
+        nav ul li {
+            font-weight: 600;
+            font-size: 1rem;
+        }
+
+        nav ul li a:hover {
+            color: #b68d40;
+            border-bottom: 2px solid #b68d40;
+            padding-bottom: 2px;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 15px;
+            align-items: center;
+        }
+
+        .btn-primary {
+            background-color: #b68d40;
+            color: #fff;
+            padding: 10px 20px;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            background-color: #a37631;
+        }
+
+        .search-cart {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 1.3rem;
+            cursor: pointer;
+            color: #b68d40;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: url('https://i.imgur.com/2Tfladu.jpg') no-repeat center center/cover;
+            height: 550px;
+            position: relative;
+            display: flex;
+            align-items: center;
+            color: #fff;
+            text-align: center;
+            padding: 0 20px;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-color: rgba(182, 141, 64, 0.6);
+            z-index: 1;
+            border-radius: 0 0 60% 60% / 0 0 30% 30%;
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+
+        .hero-content h1 {
+            font-family: "Georgia", serif;
+            font-size: 3rem;
+            letter-spacing: 6px;
+            margin-bottom: 15px;
+        }
+
+        .hero-content h3 {
+            font-weight: 400;
+            font-size: 1.3rem;
+            margin-bottom: 30px;
+            text-shadow: 1px 1px 6px rgba(0, 0, 0, 0.4);
+        }
+
+        .hero-content .btn-primary {
+            font-size: 1.2rem;
+        }
+
+        /* About Section */
+        .about {
+            background-color: #fff;
+            padding: 50px 20px;
+            margin-top: -50px;
+            border-radius: 25px 25px 0 0;
+            box-shadow: 0px -4px 15px rgba(182, 141, 64, 0.15);
+        }
+
+        .about .container {
+            max-width: 900px;
+        }
+
+        .about h2 {
+            font-family: "Georgia", serif;
+            font-size: 2.4rem;
+            text-align: center;
+            color: #b68d40;
+            margin-bottom: 25px;
+        }
+
+        .about p {
+            font-size: 1.1rem;
+            text-align: center;
+            margin-bottom: 35px;
+            color: #555;
+        }
+
+        .features {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .feature-box {
+            flex: 1 1 200px;
+            max-width: 250px;
+            background-color: #fcf9f6;
+            border-radius: 15px;
+            padding: 25px 20px;
+            text-align: center;
+            box-shadow: 0 0 12px rgba(182, 141, 64, 0.2);
+            transition: transform 0.3s ease;
+            cursor: default;
+        }
+
+        .feature-box:hover {
+            transform: translateY(-8px);
+        }
+
+        .feature-icon {
+            font-size: 3rem;
+            color: #b68d40;
+            margin-bottom: 15px;
+        }
+
+        .feature-text {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #6e5a28;
+        }
+
+        /* Collections Section */
+        .collections {
+            background-color: #faf6f0;
+            padding: 60px 20px;
+        }
+
+        .collections h2 {
+            font-family: "Georgia", serif;
+            font-size: 2.5rem;
+            text-align: center;
+            color: #b68d40;
+            margin-bottom: 40px;
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .product-card {
+            background-color: #fff;
+            border-radius: 20px;
+            box-shadow: 0 0 15px rgba(182, 141, 64, 0.18);
+            overflow: hidden;
+            transition: transform 0.3s ease;
+            cursor: pointer;
+        }
+
+        .product-card:hover {
+            transform: scale(1.05);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 320px;
+            object-fit: cover;
+            border-bottom: 1px solid #e1d8c8;
+        }
+
+        .product-info {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .product-title {
+            font-weight: 700;
+            font-size: 1.2rem;
+            color: #b68d40;
+            margin-bottom: 10px;
+        }
+
+        .product-price {
+            font-size: 1rem;
+            color: #555;
+            margin-bottom: 20px;
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            border: 2px solid #b68d40;
+            color: #b68d40;
+            padding: 8px 18px;
+            border-radius: 30px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-secondary:hover {
+            background-color: #b68d40;
+            color: #fff;
+        }
+
+        /* Why Choose Us Section */
+        .why-choose {
+            background-color: #fff;
+            padding: 50px 20px;
+            margin-top: 50px;
+        }
+
+        .why-choose .container {
+            max-width: 900px;
+        }
+
+        .why-choose h2 {
+            font-family: "Georgia", serif;
+            font-size: 2.4rem;
+            color: #b68d40;
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .reasons {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 40px;
+        }
+
+        .reason-box {
+            flex: 1 1 220px;
+            max-width: 250px;
+            background-color: #fcf9f6;
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 0 15px rgba(182, 141, 64, 0.15);
+            text-align: center;
+        }
+
+        .reason-icon {
+            font-size: 3.2rem;
+            color: #b68d40;
+            margin-bottom: 15px;
+        }
+
+        .reason-title {
+            font-weight: 600;
+            font-size: 1.1rem;
+            color: #6e5a28;
+        }
+
+        /* Testimonials */
+        .testimonials {
+            background-color: #faf6f0;
+            padding: 40px 20px;
+        }
+
+        .testimonials h3 {
+            color: #b68d40;
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .testimonial-slide {
+            max-width: 700px;
+            margin: 0 auto;
+            text-align: center;
+            font-style: italic;
+            color: #4d4d4d;
+        }
+
+        /* Events Section */
+        .events {
+            background-color: #fff;
+            padding: 50px 20px;
+            margin-top: 50px;
+            border-radius: 15px;
+            box-shadow: 0 0 15px rgba(182, 141, 64, 0.2);
+            text-align: center;
+        }
+
+        .events h2 {
+            font-family: "Georgia", serif;
+            font-size: 2.4rem;
+            color: #b68d40;
+            margin-bottom: 15px;
+        }
+
+        .events p {
+            font-size: 1.2rem;
+            margin-bottom: 25px;
+            color: #555;
+        }
+
+        .events .btn-primary {
+            font-size: 1.1rem;
+            padding: 12px 35px;
+        }
+
+        /* Connect Section */
+        .connect {
+            background-color: #faf6f0;
+            padding: 40px 20px;
+            margin-top: 50px;
+            text-align: center;
+        }
+
+        .connect h2 {
+            font-family: "Georgia", serif;
+            font-size: 2.2rem;
+            color: #b68d40;
+            margin-bottom: 15px;
+        }
+
+        .social-icons {
+            margin-top: 15px;
+            display: flex;
+            justify-content: center;
+            gap: 25px;
+            font-size: 2.2rem;
+            color: #b68d40;
+            cursor: pointer;
+        }
+
+        .social-icons:hover {
+            color: #a37631;
+        }
+
+        .btn-whatsapp {
+            background-color: #25d366;
+            color: white;
+            padding: 12px 30px;
+            font-weight: 700;
+            border-radius: 30px;
+            margin-top: 20px;
+            display: inline-block;
+            transition: background-color 0.3s ease;
+        }
+
+        .btn-whatsapp:hover {
+            background-color: #1ebe57;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #333;
+            color: #eee;
+            padding: 25px 20px;
+            text-align: center;
+            margin-top: 60px;
+            font-size: 0.9rem;
+        }
+
+        footer a {
+            color: #b68d40;
+            margin: 0 8px;
+        }
+
+        footer a:hover {
+            text-decoration: underline;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .features,
+            .reasons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            nav ul {
+                gap: 15px;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+
+            .hero {
+                height: 400px;
+            }
+        }
+    </style>
+    <!-- Icons CDN for feature icons -->
+    <script src="https://kit.fontawesome.com/a076d05399.js" crossorigin="anonymous"></script>
+</head>
+
+<body>
+    <!-- Header -->
+    <header>
+        <div class="container" style="display:flex;justify-content:space-between;align-items:center;">
+            <div class="logo">iw Iraadey Wear</div>
+            <nav>
+                <ul>
+                    <li><a href="#">Home</a></li>
+                    <li><a href="#collections">Shop</a></li>
+                    <li><a href="#about">About Us</a></li>
+                    <li><a href="#connect">Contact</a></li>
+                    <li><a href="#events">Events</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                </ul>
+            </nav>
+            <div class="header-actions">
+                <button class="btn-primary">Shop Now</button>
+                <div class="search-cart">
+                    <i class="fas fa-search"></i>
+                    <i class="fas fa-shopping-cart"></i>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Premium Panjabi Collection</h1>
+            <h3>Redefining Aristocracy with Iraadey Wear <br />
+                Tradition • Quality • Elegance</h3>
+            <button class="btn-primary">Explore Collection</button>
+        </div>
+    </section>
+
+    <!-- About -->
+    <section class="about" id="about">
+        <h2>Our Story</h2>
+        <p>
+            Iraadey Wear blends traditional heritage with luxurious Panjabi fashion to bring you unique and timeless designs.
+            ঐতিহ্যের অভিজাত আর লাক্সারি ডিজাইনের এক অনন্য সংমিশ্রণ।
+        </p>
+        <div class="features">
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-crown"></i></div>
+                <div class="feature-text">Premium Quality Fabrics</div>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-thumbs-up"></i></div>
+                <div class="feature-text">Comfort & Perfect Fit</div>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-shield-alt"></i></div>
+                <div class="feature-text">Durability & Protection</div>
+            </div>
+            <div class="feature-box">
+                <div class="feature-icon"><i class="fas fa-star"></i></div>
+                <div class="feature-text">Class & Elegance</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Collections -->
+    <section class="collections" id="collections">
+        <h2>Featured Collections</h2>
+        <div class="products">
+            <div class="product-card">
+                <img class="product-img" src="https://i.imgur.com/E4wq922.jpg" alt="Classic White Panjabi" />
+                <div class="product-info">
+                    <div class="product-title">Classic White Panjabi</div>
+                    <div class="product-price">৳2500</div>
+                    <button class="btn-secondary">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img" src="https://i.imgur.com/hjjbXZm.jpg" alt="Elegant Navy Blue Panjabi" />
+                <div class="product-info">
+                    <div class="product-title">Elegant Navy Blue Panjabi</div>
+                    <div class="product-price">৳2800</div>
+                    <button class="btn-secondary">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img" src="https://i.imgur.com/0ycCqWa.jpg" alt="Festive Embroidered Panjabi" />
+                <div class="product-info">
+                    <div class="product-title">Festive Embroidered</div>
+                    <div class="product-price">৳3200</div>
+                    <button class="btn-secondary">Add to Cart</button>
+                </div>
+            </div>
+
+            <div class="product-card">
+                <img class="product-img" src="https://i.imgur.com/Nk43R98.jpg" alt="Modern Cream Panjabi" />
+                <div class="product-info">
+                    <div class="product-title">Modern Cream Panjabi</div>
+                    <div class="product-price">৳2700</div>
+                    <button class="btn-secondary">Add to Cart</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Choose Us -->
+    <section class="why-choose">
+        <h2>Why Choose Iraadey Wear?</h2>
+        <div class="reasons">
+            <div class="reason-box">
+                <div class="reason-icon"><i class="fas fa-gem"></i></div>
+                <div class="reason-title">Premium Materials</div>
+            </div>
+            <div class="reason-box">
+                <div class="reason-icon"><i class="fas fa-leaf"></i></div>
+                <div class="reason-title">All-day Comfort</div>
+            </div>
+            <div class="reason-box">
+                <div class="reason-icon"><i class="fas fa-tshirt"></i></div>
+                <div class="reason-title">Tailored Perfect Fit</div>
+            </div>
+            <div class="reason-box">
+                <div class="reason-icon"><i class="fas fa-user-tie"></i></div>
+                <div class="reason-title">Class & Elegance</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials -->
+    <section class="testimonials">
+        <h3>What Our Customers Say</h3>
+        <div class="testimonial-slide">
+            <p>“The quality and fit of Iraadey Wear Panjabi is truly unmatched. I get compliments every time!” - Arif H.</p>
+        </div>
+    </section>
+
+    <!-- Events & Offers -->
+    <section class="events" id="events">
+        <h2>Upcoming Festivals & Offers</h2>
+        <p>Celebrate in style with exclusive discounts and unique designs. Stay tuned for our seasonal sales and
+            festive collections!</p>
+        <button class="btn-primary">See Latest Offers</button>
+    </section>
+
+    <!-- Connect Section -->
+    <section class="connect" id="connect">
+        <h2>Connect with Iraadey Wear</h2>
+        <a href="https://wa.me/yourwhatsappnumber" target="_blank" class="btn-whatsapp"><i class="fab fa-whatsapp"></i> WhatsApp Us</a>
+        <div class="social-icons" style="margin-top:30px;">
+            <a href="https://instagram.com/iraadeywear" target="_blank" aria-label="Instagram"><i
+                    class="fab fa-instagram"></i></a>
+            <a href="https://facebook.com/iraadeywear" target="_blank" aria-label="Facebook"><i
+                    class="fab fa-facebook-f"></i></a>
+            <a href="https://twitter.com/iraadeywear" target="_blank" aria-label="Twitter"><i
+                    class="fab fa-twitter"></i></a>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <p>© 2024 Iraadey Wear. All rights reserved.</p>
+        <p>
+            <a href="#about">About Us</a>|
+            <a href="#connect">Contact</a>|
+            <a href="#faq">FAQs</a>|
+            <a href="#privacy">Privacy Policy</a>
+        </p>
+    </footer>
+</body>
+
+</html>
